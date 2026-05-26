@@ -28,6 +28,9 @@ VibeDocs 适合用于：
 | 文件 | 作用 |
 | --- | --- |
 | `CLAUDE.md` | Claude Code 的常驻项目指令，定义文档治理、归档、进度记录和豁免规则。 |
+| `skills/dual-axis-documentation-governance/SKILL.md` | 可复用的双轴文档治理 skill，适合长期个人或团队环境安装使用。 |
+| `templates/claude-addon-skill.md` | 极短 `CLAUDE.md` 触发器，适合已安装 skill 的项目追加使用。 |
+| `templates/claude-addon-full.md` | 无 skill 依赖的完整 fallback 追加块，适合复制即用。 |
 | `DOCS_MAP.md.example` | 文档空间轴索引示例，可复制为 `DOCS_MAP.md` 使用。 |
 | `PROGRESS.md.example` | 项目时间轴记录示例，可复制为 `PROGRESS.md` 使用。 |
 | `README.md` | 项目说明与使用入口。 |
@@ -53,11 +56,14 @@ VibeDocs 适合用于：
 
 ## 使用方式
 
-### 1. 复制核心规则
+### 1. 选择接入方式
 
-将本项目的 `CLAUDE.md` 内容复制或追加到目标项目的 `CLAUDE.md` 中。
+推荐两种方式：
 
-如果目标项目还没有 `CLAUDE.md`，可以直接使用本项目版本作为起点。
+- **Skill 方式**：将 `skills/dual-axis-documentation-governance/` 安装到 Claude Code 的 skills 目录，然后把 `templates/claude-addon-skill.md` 追加到目标项目的 `CLAUDE.md` 末尾。
+- **复制即用方式**：如果不方便安装 skill，直接把 `templates/claude-addon-full.md` 追加到目标项目的 `CLAUDE.md` 末尾。
+
+如果目标项目还没有 `CLAUDE.md`，可以先创建一个基础文件，再追加上述模板。
 
 ### 2. 初始化双轴文件
 
