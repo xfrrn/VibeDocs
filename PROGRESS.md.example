@@ -1,49 +1,49 @@
 # PROGRESS.md
 
-本文档是项目开发的时间轴，负责按日期和里程碑记录开发进展、关键决策、踩坑复盘与验证结果。
+This document is the project development timeline. It records development progress, key decisions, pitfall retrospectives, and validation results by date and milestone.
 
-> 维护规则：完成重大迭代、重构、严重 Bug 修复或关键工程变更后，必须更新本文件，并附带指向 `docs/` 文档或 `DOCS_MAP.md` 对应锚点的相对链接。
+> Maintenance rule: After completing a major iteration, refactor, severe bug fix, or key engineering change, this file must be updated with a relative link to a `docs/` document or the corresponding anchor in `DOCS_MAP.md`.
 
-## 当前里程碑
+## Current Milestone
 
-- 名称：项目文档治理初始化
-- 状态：进行中
-- 空间轴入口：[DOCS_MAP.md](DOCS_MAP.md)
+- Name: Project documentation governance initialization
+- Status: In progress
+- Spatial-axis entry: [DOCS_MAP.md](DOCS_MAP.md)
 
 ## 2026-05-26
 
-### 初始化双轴文档管理规范
+### Initialize the Dual-Axis Documentation Management Specification
 
-- 时间：2026-05-26 08:53（补录，原始分钟未记录）
-- 进展：创建项目级 Claude 协作规则，确立 `DOCS_MAP.md` 为空间轴、`PROGRESS.md` 为时间轴的文档治理方式。
-- 踩坑：项目根目录暂未检测到标准构建/测试配置文件，因此构建、测试、运行命令先以“暂未配置”记录，等待技术栈落地后补充。
-- 解决方案：在 [CLAUDE.md](CLAUDE.md) 中固化后续命令维护要求，并在 [DOCS_MAP.md](DOCS_MAP.md) 中预置文档分类。
-- 验证：已创建根目录 `CLAUDE.md`、`DOCS_MAP.md`、`PROGRESS.md` 三个基础文件。
-- 后续风险：若后续新增 `docs/` 文档或重大代码迭代，必须同步更新 [DOCS_MAP.md](DOCS_MAP.md) 与本文件，避免双轴脱节。
+- Time: 2026-05-26 08:53 (backfilled; original minute was not recorded)
+- Progress: Created project-level Claude collaboration rules and established a documentation governance approach where `DOCS_MAP.md` is the spatial axis and `PROGRESS.md` is the temporal axis.
+- Pitfall: No standard build/test configuration files have been detected in the project root yet, so build, test, and run commands are recorded as “not configured yet” for now and will be supplemented after the technology stack is finalized.
+- Solution: Solidified subsequent command maintenance requirements in [CLAUDE.md](CLAUDE.md), and preconfigured documentation categories in [DOCS_MAP.md](DOCS_MAP.md).
+- Validation: Created the three base files in the root directory: `CLAUDE.md`, `DOCS_MAP.md`, and `PROGRESS.md`.
+- Follow-up risks: If new `docs/` documents or major code iterations are added later, [DOCS_MAP.md](DOCS_MAP.md) and this file must be updated synchronously to avoid the two axes becoming disconnected.
 
-### 完善文档治理执行细则
+### Refine Documentation Governance Execution Details
 
-- 时间：2026-05-26 08:53（补录，原始分钟未记录）
-- 进展：增强 [CLAUDE.md](CLAUDE.md) 中的文档治理规则，补充 `docs/` 子目录分类、文档命名规范、更新已有文档与新建文档的判定规则、`PROGRESS.md` 记录模板、Commit 前检查清单和小改动豁免边界。
-- 影响范围：影响后续所有由 Claude 执行的方案文档生成、文档归档、进度复盘和 Commit 前自检流程。
-- 验证：已直接更新 [CLAUDE.md](CLAUDE.md)，并保持与 [DOCS_MAP.md](DOCS_MAP.md) 的双轴治理入口一致。
-- 踩坑/风险：暂无；后续风险是如果项目技术栈落地后未及时补充构建、测试、运行命令，会导致 Commit 前检查清单不完整。
-- 关联文档：[CLAUDE.md](CLAUDE.md)、[DOCS_MAP.md](DOCS_MAP.md)
+- Time: 2026-05-26 08:53 (backfilled; original minute was not recorded)
+- Progress: Enhanced the documentation governance rules in [CLAUDE.md](CLAUDE.md), adding `docs/` subdirectory categories, document naming conventions, decision rules for updating existing documents versus creating new ones, the `PROGRESS.md` entry template, the pre-commit checklist, and the small-change exemption boundary.
+- Impact scope: Affects all future solution document generation, document archiving, progress retrospectives, and pre-commit self-check processes executed by Claude.
+- Validation: Directly updated [CLAUDE.md](CLAUDE.md) and kept it consistent with the dual-axis governance entry in [DOCS_MAP.md](DOCS_MAP.md).
+- Pitfalls/Risks: None; the follow-up risk is that if build, test, and run commands are not supplemented promptly after the project technology stack is finalized, the pre-commit checklist will be incomplete.
+- Related documents: [CLAUDE.md](CLAUDE.md), [DOCS_MAP.md](DOCS_MAP.md)
 
-### 收敛为跨项目通用文档工作流片段
+### Converge into a Cross-Project General Documentation Workflow Snippet
 
-- 时间：2026-05-26 08:53（补录，原始分钟未记录）
-- 进展：将 [CLAUDE.md](CLAUDE.md) 精简为可直接追加到任意项目现有 `CLAUDE.md` 的通用核心工作流，移除项目概况、构建命令、测试命令等项目专属内容。
-- 影响范围：降低其他项目迁移成本，目标项目只需复制核心工作流片段，即可获得 `DOCS_MAP.md`、`PROGRESS.md` 与 `docs/` 的双轴文档治理规则。
-- 验证：已保留双轴联动、目录规范、命名规范、更新时机铁律、小改动豁免和 Commit 前检查清单，并补充缺失 `DOCS_MAP.md` / `PROGRESS.md` 时自动创建基础版本的规则。
-- 踩坑/风险：暂无；迁移到已有复杂文档体系的项目时，仍需由 Claude 根据现有目录和索引做一次归并判断。
-- 关联文档：[CLAUDE.md](CLAUDE.md)、[DOCS_MAP.md](DOCS_MAP.md)
+- Time: 2026-05-26 08:53 (backfilled; original minute was not recorded)
+- Progress: Simplified [CLAUDE.md](CLAUDE.md) into a general core workflow that can be directly appended to any project's existing `CLAUDE.md`, removing project-specific content such as project overview, build commands, and test commands.
+- Impact scope: Reduces migration cost for other projects. The target project only needs to copy the core workflow snippet to obtain the dual-axis documentation governance rules for `DOCS_MAP.md`, `PROGRESS.md`, and `docs/`.
+- Validation: Preserved dual-axis linkage, directory conventions, naming conventions, iron rule for update timing, small-change exemptions, and the pre-commit checklist, and added rules for automatically creating base versions when `DOCS_MAP.md` / `PROGRESS.md` are missing.
+- Pitfalls/Risks: None; when migrating to a project with an existing complex documentation system, Claude still needs to make one merge decision based on the existing directories and indexes.
+- Related documents: [CLAUDE.md](CLAUDE.md), [DOCS_MAP.md](DOCS_MAP.md)
 
-### 创建项目 README 入口文档
+### Create the Project README Entry Document
 
-- 时间：2026-05-26 08:57
-- 进展：新增 [README.md](README.md)，说明 VibeDocs 的定位、核心理念、适用场景、文件说明、推荐目录结构、使用方式和维护原则。
-- 影响范围：完善项目对外入口文档，便于将双轴文档治理工作流迁移到其他项目。
-- 验证：已根据现有 [CLAUDE.md](CLAUDE.md)、[DOCS_MAP.md.example](DOCS_MAP.md.example) 和 [PROGRESS.md.example](PROGRESS.md.example) 内容整理 README，并将入口挂载到 [DOCS_MAP.md](DOCS_MAP.md#项目治理与文档索引)。
-- 踩坑/风险：当前仓库仍是文档治理模板，未绑定具体技术栈；迁移到实际项目后需补充项目专属运行、测试和部署说明。
-- 关联文档：[README.md](README.md)、[DOCS_MAP.md](DOCS_MAP.md#项目治理与文档索引)
+- Time: 2026-05-26 08:57
+- Progress: Added [README.md](README.md), explaining VibeDocs' positioning, core concept, applicable scenarios, file descriptions, recommended directory structure, usage, and maintenance principles.
+- Impact scope: Completes the project's external entry documentation, making it easier to migrate the dual-axis documentation governance workflow to other projects.
+- Validation: Organized the README based on the existing contents of [CLAUDE.md](CLAUDE.md), [DOCS_MAP.md.example](DOCS_MAP.md.example), and [PROGRESS.md.example](PROGRESS.md.example), and mounted the entry in [DOCS_MAP.md](DOCS_MAP.md#project-governance-and-documentation-index).
+- Pitfalls/Risks: The current repository is still a documentation governance template and is not bound to a specific technology stack; after migration to a real project, project-specific run, test, and deployment instructions need to be supplemented.
+- Related documents: [README.md](README.md), [DOCS_MAP.md](DOCS_MAP.md#project-governance-and-documentation-index)

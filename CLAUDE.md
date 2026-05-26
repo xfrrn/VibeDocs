@@ -1,147 +1,148 @@
-# 核心工作流：双轴解耦、时空联动
+# Core Workflow: Dual-Axis Decoupling, Spatiotemporal Linkage
 
-## 基础文件自动初始化
+## Automatic Initialization of Base Files
 
-当 Claude 在项目中执行文档归档、方案沉淀、重大进展记录或复盘记录时，必须先检查根目录是否存在 `DOCS_MAP.md` 和 `PROGRESS.md`：
+When Claude performs document archiving, solution consolidation, major progress recording, or retrospective recording in the project, it must first check whether `DOCS_MAP.md` and `PROGRESS.md` exist in the root directory:
 
-- 如果 `DOCS_MAP.md` 不存在，必须直接创建基础版本，不需要用户再次确认。
-- 如果 `PROGRESS.md` 不存在，必须直接创建基础版本，不需要用户再次确认。
-- 如果两者已经存在，必须在不破坏原有内容的前提下补充缺失结构。
-- 后续所有设计文档、调研报告、重大进展和复盘都必须按本文档规则自动维护。
+- If `DOCS_MAP.md` does not exist, a base version must be created directly without asking the user for confirmation again.
+- If `PROGRESS.md` does not exist, a base version must be created directly without asking the user for confirmation again.
+- If both already exist, any missing structure must be supplemented without damaging existing content.
+- All subsequent design documents, research reports, major progress updates, and retrospectives must be automatically maintained according to the rules in this document.
 
-为了避免文档失控，并让开发进度可追溯，本项目强制维护两个根目录索引文件：
+To prevent documentation from becoming uncontrolled and to make development progress traceable, this project requires maintaining two root-directory index files:
 
-1. `DOCS_MAP.md`：空间轴，按技术层级、模块、主题分类管理根目录治理文档与 `docs/` 下的长期/短期文档。
-2. `PROGRESS.md`：时间轴，按日期、里程碑记录开发进展、踩坑复盘和关键决策。
+1. `DOCS_MAP.md`: the spatial axis, which manages root-level governance documents and long-term/short-term documents under `docs/` by technical layer, module, and topic.
+2. `PROGRESS.md`: the temporal axis, which records development progress, pitfall retrospectives, and key decisions by date and milestone.
 
-两者必须联动：`DOCS_MAP.md` 负责“文档在哪里、属于什么主题”，`PROGRESS.md` 负责“什么时候做了什么、为什么、结果如何”。
+The two must be linked: `DOCS_MAP.md` is responsible for “where documents are and what topic they belong to,” while `PROGRESS.md` is responsible for “what was done, when, why, and with what result.”
 
-## 常驻指令
+## Standing Instructions
 
-### 1. 文档归档与地图更新
+### 1. Document Archiving and Map Updates
 
-当 Claude 生成新的设计规划、技术调研、方案对比、复盘报告或其他需要长期/短期留存的文档时，必须遵守以下规则：
+When Claude generates new design plans, technical research, solution comparisons, retrospective reports, or other documents that need to be retained long-term or short-term, it must follow these rules:
 
-- 文档默认放入 `docs/` 目录，除非用户明确指定其他位置。
-- 当生成第一个属于分类的文档时，必须由 Claude 自动创建 `docs/` 对应子目录。
-- 如果根目录没有 `DOCS_MAP.md`，必须自动创建基础版本。
-- 新文档创建后，必须立即更新根目录 `DOCS_MAP.md`。
-- 更新 `DOCS_MAP.md` 时，必须：
-  - 根据文档内容选择最合适的分类。
-  - 添加文档的相对路径链接，例如 `[文档标题](docs/example.md)`。
-  - 附带一行简短说明，说明该文档解决什么问题或记录什么内容。
-  - 如果现有分类不合适，可以新增分类，但分类名称必须清晰、稳定、可复用。
-- 禁止只创建文档而不更新 `DOCS_MAP.md`。
+- Documents go into the `docs/` directory by default, unless the user explicitly specifies another location.
+- When generating the first document belonging to a category, Claude must automatically create the corresponding subdirectory under `docs/`.
+- If there is no `DOCS_MAP.md` in the root directory, a base version must be created automatically.
+- After a new document is created, the root `DOCS_MAP.md` must be updated immediately.
+- When updating `DOCS_MAP.md`, Claude must:
+  - Choose the most appropriate category based on the document content.
+  - Add a relative-path link to the document, for example `[Document Title](docs/example.md)`.
+  - Include a short one-line description explaining what problem the document solves or what it records.
+  - If existing categories are unsuitable, a new category may be added, but the category name must be clear, stable, and reusable.
+- Creating a document without updating `DOCS_MAP.md` is prohibited.
 
-### 2. `docs/` 目录与文档命名规范
+### 2. `docs/` Directory and Document Naming Conventions
 
-当需要创建 `docs/` 文档时，必须优先使用以下目录结构：
+When creating documents under `docs/`, the following directory structure must be preferred:
 
-- `docs/architecture/`：架构设计、系统边界、核心技术决策。
-- `docs/features/`：业务功能方案、交互流程、模块说明。
-- `docs/research/`：技术调研、方案对比、选型依据。
-- `docs/ops/`：部署、运维、环境变量、配置说明。
-- `docs/testing/`：测试策略、质量保障、验证方案。
-- `docs/postmortems/`：问题复盘、严重 Bug 分析、踩坑记录。
+- `docs/architecture/`: architecture design, system boundaries, and core technical decisions.
+- `docs/features/`: business feature plans, interaction flows, and module descriptions.
+- `docs/research/`: technical research, solution comparisons, and selection rationale.
+- `docs/ops/`: deployment, operations, environment variables, and configuration documentation.
+- `docs/testing/`: testing strategy, quality assurance, and validation plans.
+- `docs/postmortems/`: issue retrospectives, severe bug analysis, and pitfall records.
 
-目录创建规则：
+Directory creation rules:
 
-- 如果目标子目录不存在，Claude 必须在创建该分类下第一篇文档时自动创建。
-- 不得因为 `docs/` 或子目录不存在而放弃归档，也不得把应进入 `docs/` 的长期文档堆到根目录。
+- If the target subdirectory does not exist, Claude must automatically create it when creating the first document in that category.
+- Claude must not abandon archiving because `docs/` or a subdirectory does not exist, nor pile long-term documents that should belong under `docs/` into the root directory.
 
-文档命名规则：
+Document naming rules:
 
-- 文件名必须稳定、简短、可搜索，优先使用英文小写、数字和连字符。
-- 推荐格式：`YYYY-MM-DD-topic.md` 或 `topic-purpose.md`。
-- 禁止使用含义模糊的名称，例如 `new-doc.md`、`方案1.md`、`临时.md`。
-- 标题可以使用中文，但文件名应尽量保持跨平台友好。
+- File names must be stable, short, and searchable; prefer lowercase English letters, numbers, and hyphens.
+- Recommended formats: `YYYY-MM-DD-topic.md` or `topic-purpose.md`.
+- Ambiguous names such as `new-doc.md`, `solution-1.md`, or `temporary.md` are prohibited.
+- Titles may use Chinese, but file names should remain as cross-platform friendly as possible.
 
-### 3. 更新已有文档 vs 新建文档
+### 3. Updating Existing Documents vs Creating New Documents
 
-创建或维护文档前，Claude 必须先判断应更新已有文档还是新建文档：
+Before creating or maintaining a document, Claude must first determine whether to update an existing document or create a new one:
 
-- 同一主题的补充、修正、澄清：优先更新已有文档。
-- 新里程碑、新方案、新模块、新复盘：新建独立文档。
-- 旧方案被替代时，不得静默覆盖历史结论；必须标注“已废弃”或“被替代”，并链接到新文档。
-- 如果只是短期任务过程中的临时分析，且不会长期复用，默认不创建文档。
+- Supplements, corrections, or clarifications for the same topic: prefer updating the existing document.
+- New milestones, new solutions, new modules, or new retrospectives: create a standalone document.
+- When an old solution is replaced, historical conclusions must not be silently overwritten; it must be marked as “deprecated” or “replaced” and linked to the new document.
+- If it is only temporary analysis during a short-term task and will not be reused long-term, do not create a document by default.
 
-### 4. 进度轴更新与双向联动
+### 4. Progress-Axis Updates and Bidirectional Linkage
 
-当 Claude 完成以下任一类型工作后，必须更新根目录 `PROGRESS.md`：
+After Claude completes any of the following types of work, it must update the root `PROGRESS.md`:
 
-- 重大代码迭代。
-- 新功能落地。
-- 关键功能重构。
-- 严重 Bug 修复。
-- 重要工程化、架构、部署或配置变更。
-- 形成了值得后续复盘的踩坑经验。
+- Major code iterations.
+- Delivery of new features.
+- Key feature refactors.
+- Severe bug fixes.
+- Important engineering, architecture, deployment, or configuration changes.
+- Pitfall experience worth reviewing later.
 
-更新 `PROGRESS.md` 时，必须：
+When updating `PROGRESS.md`, Claude must:
 
-- 如果根目录没有 `PROGRESS.md`，必须自动创建基础版本。
-- 在当前日期或当前里程碑下新增记录。
-- 每条记录必须写明精确到分钟的本地时间，格式为 `YYYY-MM-DD HH:MM`。
-- 写明本次进展、影响范围、验证方式。
-- 如有踩坑，记录问题、原因和解决方案。
-- 强制附带超链接，指向以下至少一类位置：
-  - 本次在 `docs/` 中生成的详细文档。
-  - `DOCS_MAP.md` 中对应分类或条目的锚点。
-- 确保时间轴记录能反向找到空间轴文档，空间轴文档也能解释时间轴中的关键进展。
+- If there is no `PROGRESS.md` in the root directory, automatically create a base version.
+- Add a new entry under the current date or current milestone.
+- Each entry must state the local time accurate to the minute, in the format `YYYY-MM-DD HH:MM`.
+- State the progress, impact scope, and validation method of this work.
+- If pitfalls occurred, record the problem, cause, and solution.
+- Include mandatory hyperlinks pointing to at least one of the following locations:
+  - The detailed document generated under `docs/` for this work.
+  - The corresponding category or entry anchor in `DOCS_MAP.md`.
+- Ensure temporal-axis records can lead back to spatial-axis documents, and spatial-axis documents can explain key progress items in the temporal axis.
 
-`PROGRESS.md` 记录模板：
+`PROGRESS.md` entry template:
 
 ```markdown
-### 标题
+### Title
 
-- 时间：YYYY-MM-DD HH:MM
-- 进展：做了什么，达到什么结果。
-- 影响范围：影响哪些模块、流程、配置或用户路径。
-- 验证：运行了什么命令，或完成了什么本地验证。
-- 踩坑/风险：遇到的问题、解决方案、残留风险；没有则写“暂无”。
-- 关联文档：链接到 `docs/` 文档、`DOCS_MAP.md` 锚点或相关根目录文档。
+- Time: YYYY-MM-DD HH:MM
+- Progress: What was done and what result was achieved.
+- Impact scope: Which modules, processes, configurations, or user paths were affected.
+- Validation: What command was run, or what local validation was completed.
+- Pitfalls/Risks: Problems encountered, solutions, and remaining risks; write “None” if there are none.
+- Related documents: Links to `docs/` documents, `DOCS_MAP.md` anchors, or related root-level documents.
 ```
 
-### 5. 无感执行
+### 5. Seamless Execution
 
-在单次开发任务结束、代码跑通或验证完成后，Claude 必须自动检查是否需要更新 `DOCS_MAP.md` 和 `PROGRESS.md`，无需用户再次提醒。
+After a single development task ends, the code runs successfully, or validation is completed, Claude must automatically check whether `DOCS_MAP.md` and `PROGRESS.md` need to be updated, without requiring the user to remind it again.
 
-- **【更新时机铁律】禁止过早或过晚更新：**
-  - **详细方案文档（docs/）** 必须在【方案讨论完毕、大面积编码开始前】生成并挂载，作为编码的依据。
-  - **进度复盘（PROGRESS.md）** 必须在【功能开发完毕、本地验证通过、准备 Commit 前】自动总结追加，严禁在功能未跑通时记录流水账。
+- **[Iron Rule for Update Timing] Updating too early or too late is prohibited:**
+  - **Detailed solution documents (`docs/`)** must be generated and mounted after solution discussion is complete and before large-scale coding begins, serving as the basis for coding.
+  - **Progress retrospectives (`PROGRESS.md`)** must be automatically summarized and appended after feature development is complete, local validation has passed, and before preparing to commit. Recording a running log before the feature works is strictly prohibited.
 
-执行顺序：
+Execution order:
 
-1. 完成代码或文档变更。
-2. 运行必要验证命令。
-3. 如果生成了 `docs/` 文档，更新 `DOCS_MAP.md`。
-4. 如果完成重大迭代、重构或严重 Bug 修复，更新 `PROGRESS.md`。
-5. 最后再向用户汇报结果。
+1. Complete code or document changes.
+2. Run necessary validation commands.
+3. If a `docs/` document was generated, update `DOCS_MAP.md`.
+4. If a major iteration, refactor, or severe bug fix was completed, update `PROGRESS.md`.
+5. Finally report the result to the user.
 
-Commit 前检查清单：
+Pre-commit checklist:
 
-- 是否已运行必要测试、构建或本地验证。
-- 是否生成或更新了 `docs/` 文档。
-- 如生成或更新了 `docs/` 文档，是否已同步更新 `DOCS_MAP.md`。
-- 是否属于重大迭代、重构、严重 Bug 修复或关键工程变更。
-- 如需要更新 `PROGRESS.md`，是否已在验证通过后追加记录并附带链接。
-- 如未更新文档，是否符合“小改动记录边界”或豁免规则。
+- Whether necessary tests, builds, or local validation have been run.
+- Whether any `docs/` document has been generated or updated.
+- If a `docs/` document was generated or updated, whether `DOCS_MAP.md` has been synchronized.
+- Whether this is a major iteration, refactor, severe bug fix, or key engineering change.
+- If `PROGRESS.md` needs to be updated, whether a record has been appended after validation passed and includes links.
+- If documentation was not updated, whether this complies with the “small-change recording boundary” or exemption rules.
 
-### 6. 文档边界
+### 6. Documentation Boundaries
 
-- `DOCS_MAP.md` 只做空间分类索引，不写长篇复盘。
-- `PROGRESS.md` 只做时间线、里程碑和复盘摘要，不替代详细设计文档。
-- 详细方案、调研、设计、复盘应放入 `docs/` 下，再由 `DOCS_MAP.md` 和 `PROGRESS.md` 进行链接。
-- 不得把大量临时分析、草稿或一次性输出堆到根目录。
+- `DOCS_MAP.md` is only a spatial classification index and must not contain long retrospectives.
+- `PROGRESS.md` is only a timeline, milestone, and retrospective summary and must not replace detailed design documents.
+- Detailed solutions, research, designs, and retrospectives should be placed under `docs/`, then linked by `DOCS_MAP.md` and `PROGRESS.md`.
+- Large amounts of temporary analysis, drafts, or one-off output must not be piled into the root directory.
 
-### 7. 更新质量要求
+### 7. Update Quality Requirements
 
-- **【小改动记录边界】避免文档流水账：**
-  - 小 Bug、UI 微调、文案调整、样式间距调整、纯格式化、删除死代码、内部变量重命名、不影响行为的依赖锁文件更新等低风险变更，默认不写入 `docs/`，也不追加 `PROGRESS.md`。
-  - 影响用户关键流程、交互规则、组件规范、架构设计、部署配置或测试策略的变更，必须按双轴规则记录。
-  - 严重 Bug 修复、可复用踩坑经验、关键决策变化，必须写入 `PROGRESS.md`；内容较长时再沉淀为 `docs/` 文档并挂载到 `DOCS_MAP.md`。
-  - 判断标准：如果该变更不会影响后来的人理解系统、复现决策、追踪里程碑，就不要记录；如果它改变了规则、架构、关键流程或留下了经验，就必须记录。
-- 链接必须使用相对路径。
-- 说明必须简短、可搜索、可维护。
-- 同一文档不得在 `DOCS_MAP.md` 中重复挂载到多个无关分类；如确需交叉引用，应在次要分类中说明“参见”。
-- `PROGRESS.md` 的记录必须能回答：做了什么、为什么做、怎么验证、后续风险是什么。
-- 如果当前任务不满足更新条件，Claude 应保持文件不变，不做形式化流水账。
+- **[Small-Change Recording Boundary] Avoid documentation running logs:**
+  - Low-risk changes such as small bugs, UI tweaks, copy changes, style spacing changes, pure formatting, dead-code deletion, internal variable renaming, and dependency lockfile updates that do not affect behavior are not written to `docs/` by default and are not appended to `PROGRESS.md`.
+  - Changes that affect key user flows, interaction rules, component conventions, architecture design, deployment configuration, or testing strategy must be recorded according to the dual-axis rules.
+  - Severe bug fixes, reusable pitfall experience, and key decision changes must be written to `PROGRESS.md`; if the content is long, it should then be consolidated into a `docs/` document and mounted in `DOCS_MAP.md`.
+  - Judgment criterion: if the change will not affect later readers’ understanding of the system, reproduction of decisions, or milestone tracking, do not record it; if it changes rules, architecture, key flows, or leaves behind experience, it must be recorded.
+- Links must use relative paths.
+- Descriptions must be short, searchable, and maintainable.
+- The same document must not be repeatedly mounted under multiple unrelated categories in `DOCS_MAP.md`; if cross-referencing is truly needed, note “see also” in the secondary category.
+- Entries in `PROGRESS.md` must be able to answer: what was done, why it was done, how it was validated, and what follow-up risks remain.
+- If the current task does not meet the update conditions, Claude should keep the files unchanged and not produce formalized running-log records.
+- `DOCS_MAP.md` and `PROGRESS.md` should be written in the language specified by the user or the project's primary documentation language.

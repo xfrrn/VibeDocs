@@ -1,40 +1,40 @@
 # DOCS_MAP.md
 
-本文档是项目文档的空间轴地图，负责按技术层级、模块和主题分类索引根目录治理文档与 `docs/` 下的长期/短期文档。
+This document is the spatial-axis map of project documentation. It indexes root-level governance documents and long-term/short-term documents under `docs/` by technical layer, module, and topic.
 
-> 维护规则：新增 `docs/` 文档后，必须将相对路径链接挂载到最合适的分类，并附一行简短说明。当生成第一个属于分类的文档时，由 Claude 自动创建 `docs/` 对应子目录。
+> Maintenance rule: After adding a `docs/` document, its relative-path link must be mounted under the most appropriate category with a short one-line description. When generating the first document belonging to a category, Claude automatically creates the corresponding subdirectory under `docs/`.
 
-## 项目治理与文档索引
+## Project Governance and Documentation Index
 
-- [README.md](README.md) — 项目入口说明，介绍 VibeDocs 的定位、适用场景、文件结构与使用方式。
-- [CLAUDE.md](CLAUDE.md) — Claude Code 在本项目中的常驻协作规则，包含双轴文档治理规范。
-- [PROGRESS.md](PROGRESS.md) — 项目开发时间轴，记录里程碑、进展、踩坑与验证结果。
-- [DOCS_MAP.md](DOCS_MAP.md) — 项目文档空间轴地图，负责分类索引根目录治理文档与 `docs/` 文档。
+- [README.md](README.md) — Project entry documentation that introduces VibeDocs' positioning, applicable scenarios, file structure, and usage.
+- [CLAUDE.md](CLAUDE.md) — Standing collaboration rules for Claude Code in this project, including the dual-axis documentation governance specification.
+- [PROGRESS.md](PROGRESS.md) — Project development timeline that records milestones, progress, pitfalls, and validation results.
+- [DOCS_MAP.md](DOCS_MAP.md) — Project documentation spatial-axis map responsible for categorizing and indexing root-level governance documents and `docs/` documents.
 
-## 架构与总体设计
+## Architecture and Overall Design
 
-- 暂无。
+- None.
 
-## 业务模块
+## Business Modules
 
-- 暂无。
+- None.
 
-## 技术调研与方案对比
+## Technical Research and Solution Comparison
 
-- 暂无。
+- None.
 
-## 运维、部署与配置
+## Operations, Deployment, and Configuration
 
-- 暂无。
+- None.
 
-## 测试、质量与工程化
+## Testing, Quality, and Engineering
 
-- 暂无。
+- None.
 
-## 问题复盘与踩坑记录
+## Issue Retrospectives and Pitfall Records
 
-- 暂无。
+- None.
 
-## 临时文档与待归档材料
+## Temporary Documents and Materials to Archive
 
-- 暂无。
+- None.
